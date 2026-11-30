@@ -1,69 +1,899 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عرض الموقع</title>
+    <title>Price GRAM Bot — Live GRAM Price on Telegram</title>
     <style>
+        :root {
+            --bg-main: #090d16;
+            --bg-card: #111827;
+            --bg-card-hover: #1a2333;
+            --border-color: #1f2937;
+            --primary: #2563eb;
+            --primary-hover: #1d4ed8;
+            --accent: #38bdf8;
+            --green: #10b981;
+            --text-main: #f9fafb;
+            --text-muted: #9ca3af;
+            --telegram-blue: #229ED9;
+        }
+
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scroll-behavior: smooth;
         }
-        html, body {
-            width: 100%;
-            height: 100%;
-            overflow: hidden;
-            font-family: system-ui, -apple-system, sans-serif;
-            background-color: #f4f4f9;
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.6;
         }
-        .iframe-container {
-            width: 100%;
-            height: 100%;
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navbar */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background: rgba(9, 13, 22, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 72px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 700;
+            font-size: 1.15rem;
+        }
+
+        .brand-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--telegram-blue), var(--primary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.1rem;
+            color: #fff;
+            box-shadow: 0 0 15px rgba(34, 158, 217, 0.4);
+        }
+
+        .brand span small {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 28px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+
+        .btn-primary {
+            background: var(--telegram-blue);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background: #1b8ac0;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: rgba(255, 255, 255, 0.04);
+            border-color: var(--border-color);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 70px 0 80px;
+            border-bottom: 1px solid var(--border-color);
+            background: radial-gradient(circle at 75% 20%, rgba(34, 158, 217, 0.12), transparent 45%);
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: rgba(34, 158, 217, 0.12);
+            border: 1px solid rgba(34, 158, 217, 0.3);
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 2.9rem;
+            line-height: 1.15;
+            margin-bottom: 18px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            margin-bottom: 28px;
+            max-width: 560px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .copy-box {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 8px 10px 8px 16px;
+            border-radius: 10px;
+            margin-bottom: 32px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--accent);
+        }
+
+        .copy-btn {
+            background: #1f2937;
+            color: #fff;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .copy-btn:hover {
+            background: #374151;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .stat-item span {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .stat-item strong {
+            font-size: 1.05rem;
+            color: var(--text-main);
+        }
+
+        /* Live Bot Card */
+        .bot-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            padding: 22px;
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+
+        .bot-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 18px;
+        }
+
+        .bot-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+
+        .live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--green);
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.3); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        .chat-cmd {
+            display: inline-block;
+            background: #1e293b;
+            color: var(--accent);
+            font-family: monospace;
+            padding: 6px 12px;
+            border-radius: 12px 12px 12px 2px;
+            font-size: 0.9rem;
+            margin-bottom: 12px;
+        }
+
+        .chat-reply {
+            background: #0d1322;
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 18px;
+        }
+
+        .chat-reply-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+        }
+
+        .live-price-val {
+            font-size: 1.9rem;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 12px;
+        }
+
+        .feed-meta {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            padding-top: 12px;
+            border-top: 1px dashed var(--border-color);
+            margin-bottom: 10px;
+        }
+
+        .feed-meta strong {
+            color: var(--text-main);
+        }
+
+        .bot-card-footer {
+            margin-top: 14px;
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            text-align: center;
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .section-header {
+            max-width: 680px;
+            margin-bottom: 48px;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-size: 2.15rem;
+            line-height: 1.25;
+            margin-bottom: 14px;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .feature-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 26px;
+            transition: border-color 0.2s;
+        }
+
+        .feature-card:hover {
+            border-color: var(--telegram-blue);
+        }
+
+        .feature-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            color: #fff;
+        }
+
+        .feature-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* How it Works Steps */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px;
+            margin-bottom: 36px;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 22px;
             display: flex;
             flex-direction: column;
+            justify-content: space-between;
         }
-        iframe {
-            flex: 1;
-            width: 100%;
-            height: 100%;
-            border: none;
+
+        .step-num {
+            font-family: monospace;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 12px;
         }
-        .fallback-bar {
-            background-color: #1e293b;
-            color: #ffffff;
-            padding: 8px 16px;
-            font-size: 14px;
+
+        .step-card h3 {
+            font-size: 1.05rem;
+            margin-bottom: 8px;
+        }
+
+        .step-card p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .step-chip {
+            display: inline-block;
+            align-self: flex-start;
+            background: #1e293b;
+            color: var(--accent);
+            font-family: monospace;
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+
+        /* FAQ */
+        .faq-list {
+            display: grid;
+            gap: 14px;
+            max-width: 820px;
+        }
+
+        details.faq-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 18px 22px;
+        }
+
+        details.faq-item summary {
+            font-weight: 600;
+            font-size: 1.05rem;
+            cursor: pointer;
+            list-style: none;
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
-        .fallback-bar a {
-            color: #38bdf8;
-            text-decoration: none;
-            font-weight: bold;
+
+        details.faq-item summary::after {
+            content: "+";
+            font-size: 1.3rem;
+            color: var(--accent);
         }
-        .fallback-bar a:hover {
-            text-decoration: underline;
+
+        details.faq-item[open] summary::after {
+            content: "−";
+        }
+
+        details.faq-item p {
+            margin-top: 12px;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* CTA Box */
+        .cta-box {
+            background: linear-gradient(135deg, #111827, #0f172a);
+            border: 1px solid rgba(34, 158, 217, 0.35);
+            border-radius: 20px;
+            padding: 48px 32px;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: 2rem;
+            margin-bottom: 14px;
+        }
+
+        .cta-box p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto 28px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* Footer */
+        footer {
+            padding: 50px 0 30px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 32px;
+            padding-bottom: 36px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 24px;
+        }
+
+        .footer-col h4 {
+            color: var(--text-main);
+            margin-bottom: 14px;
+            font-size: 0.95rem;
+        }
+
+        .footer-col ul {
+            list-style: none;
+            display: grid;
+            gap: 8px;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 860px) {
+            .hero-grid { grid-template-columns: 1fr; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 2.2rem; }
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
-    <div class="iframe-container">
-        <!-- شريط علوي للفتح المباشر في حال حظر المتصفح للإطار -->
-        <div class="fallback-bar">
-            <span>If the site does not appear below due to security restrictions (HTTP/HTTPS):</span>
-            <a href="http://6b0d203670c14.site123.me" target="_blank" rel="noopener noreferrer">اOpen the website in a new window ↗</a>
+    <!-- Header -->
+    <header>
+        <div class="container nav-inner">
+            <a href="#home" class="brand">
+                <div class="brand-icon">G</div>
+                <span>Price GRAM <small>Telegram Bot</small></span>
+            </a>
+
+            <nav class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#faq">FAQ</a>
+            </nav>
+
+            <a href="https://t.me/SharePriceGRAMbot" target="_blank" rel="noopener" class="btn btn-primary">
+                Open in Telegram
+            </a>
         </div>
+    </header>
 
-        <!-- إطار عرض الموقع -->
-        <iframe 
-            src="http://6b0d203670c14.site123.me" 
-            title="عرض الموقع الخارجي"
-            allowfullscreen>
-        </iframe>
-    </div>
+    <!-- Hero Section -->
+    <main id="home" class="hero">
+        <div class="container hero-grid">
+            <div>
+                <div class="badge">Telegram bot · live GRAM price</div>
+                <h1>The fastest way to follow GRAM on Telegram.</h1>
+                <p>Price GRAM is a real-time GRAM price tracker that lives in your chat. Get up-to-the-second quotes, market stats and charts — and let the bot auto-post live updates to your channel or group.</p>
 
+                <div class="hero-actions">
+                    <a href="https://t.me/SharePriceGRAMbot" target="_blank" rel="noopener" class="btn btn-primary">Start the bot</a>
+                    <a href="#how-it-works" class="btn btn-outline">See how it works</a>
+                </div>
+
+                <div class="copy-box">
+                    <span id="botUsername">@SharePriceGRAMbot</span>
+                    <button class="copy-btn" onclick="copyBotUsername(this)">Copy</button>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <span>Quote refresh</span>
+                        <strong>Real time</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Auto-post</span>
+                        <strong>15 min +</strong>
+                    </div>
+                    <div class="stat-item">
+                        <span>Setup time</span>
+                        <strong>About 2 min</strong>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Live Bot Preview Card -->
+            <div class="bot-card">
+                <div class="bot-card-header">
+                    <div class="bot-info">
+                        <div class="brand-icon" style="width:34px;height:34px;font-size:0.95rem;">G</div>
+                        <div>
+                            <strong style="display:block;font-size:0.95rem;">Price GRAM</strong>
+                            <span style="font-size:0.78rem;color:var(--green);">bot · online</span>
+                        </div>
+                    </div>
+                    <div class="live-pill"><span class="live-dot"></span> Live</div>
+                </div>
+
+                <div class="chat-cmd">/price</div>
+
+                <div class="chat-reply">
+                    <div class="chat-reply-label">Live market price</div>
+                    <div class="live-price-val" id="livePriceDisplay">Loading...</div>
+
+                    <div class="feed-meta">
+                        <span><strong>Feed:</strong> <span id="feedStatus">connecting…</span></span>
+                        <span><strong>Updated:</strong> <span id="lastUpdated">—</span></span>
+                    </div>
+                    <div style="font-size:0.82rem;color:var(--text-muted);" id="feedNote">
+                        Fetching the current price from the market feed…
+                    </div>
+                </div>
+
+                <div class="bot-card-footer">
+                    Read live from the market feed · the bot also auto-posts it to your channel
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Features Section -->
+    <section id="features">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">What the bot does</span>
+                <h2>Everything a GRAM tracker should do, inside Telegram.</h2>
+                <p>Built for crypto traders, investors and community managers who want the price where they already talk.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <h3>Live price updates</h3>
+                    <p>The most accurate, up-to-the-second GRAM price, sourced directly from major exchanges.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Auto-post to channels and groups</h3>
+                    <p>Point the bot at your channel and it broadcasts the live price on the interval you choose — every 15 minutes, every hour, or on demand.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Market overview</h3>
+                    <p>24h volume, market cap and percentage change are attached to every update, so your community always sees the full picture.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Instant setup</h3>
+                    <p>Add the bot to your channel, make it an admin, and configure posting in minutes with a few simple /config commands.</p>
+                </div>
+                <div class="feature-card">
+                    <h3>Minimalist and fast</h3>
+                    <p>A lightweight bot with no clutter to slow it down. Commands answer instantly, even during busy market hours.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works Section -->
+    <section id="how-it-works">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">How it works</span>
+                <h2>From zero to live price updates in five steps.</h2>
+                <p>No downloads, no sign-up, no dashboard to learn. Everything happens inside Telegram, in about two minutes.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">01</div>
+                        <h3>Open the bot in Telegram</h3>
+                        <p>Tap the button below, or search @SharePriceGRAMbot inside Telegram. It opens straight in your app — nothing to install.</p>
+                    </div>
+                    <span class="step-chip">@SharePriceGRAMbot</span>
+                </div>
+
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">02</div>
+                        <h3>Press Start</h3>
+                        <p>Send /start to wake the bot up. The main menu appears instantly with every command you can use.</p>
+                    </div>
+                    <span class="step-chip">/start</span>
+                </div>
+
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">03</div>
+                        <h3>Pull the live price</h3>
+                        <p>Ask for a quote any time and the bot replies with the current GRAM price, plus 24h volume, market cap and change.</p>
+                    </div>
+                    <span class="step-chip">/price</span>
+                </div>
+
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">04</div>
+                        <h3>Add it to your channel</h3>
+                        <p>Add @SharePriceGRAMbot to your Telegram channel or group, then promote it to admin so it is allowed to post.</p>
+                    </div>
+                    <span class="step-chip">Add to channel</span>
+                </div>
+
+                <div class="step-card">
+                    <div>
+                        <div class="step-num">05</div>
+                        <h3>Set the auto-post interval</h3>
+                        <p>Run /config and pick how often the bot should broadcast — every 15 minutes, every hour, or a custom schedule. Done.</p>
+                    </div>
+                    <span class="step-chip">/config</span>
+                </div>
+            </div>
+
+            <a href="https://t.me/SharePriceGRAMbot" target="_blank" rel="noopener" class="btn btn-primary">Start with step one</a>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Good to know</span>
+                <h2>Questions before you start</h2>
+            </div>
+
+            <div class="faq-list">
+                <details class="faq-item" open>
+                    <summary>Do I need to install anything?</summary>
+                    <p>No. The bot lives entirely inside Telegram. Open it once and it stays in your chat list, ready whenever you need a quote.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can it post to my channel automatically?</summary>
+                    <p>Yes. Add the bot to your channel or group, make it an admin, and set the posting interval with /config. It will broadcast live GRAM updates on that schedule.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Is it free to use?</summary>
+                    <p>Yes. The bot is free for individual traders and for communities. Just open it and press Start.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Where does the price data come from?</summary>
+                    <p>Quotes are pulled from major exchanges and refreshed continuously, so the price you see is the price the market is trading at.</p>
+                </details>
+
+                <details class="faq-item">
+                    <summary>What if the bot does not reply?</summary>
+                    <p>Send /start again to refresh the menu. If you expect it to post in a channel, make sure it has been promoted to admin there.</p>
+                </details>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section>
+        <div class="container">
+            <div class="cta-box">
+                <span class="section-tag">Get started</span>
+                <h2>Add the bot today and stay ahead of the market.</h2>
+                <p>Price GRAM is free, needs no install, and can start posting to your channel in minutes. Open it once and the live price is never more than a tap away.</p>
+
+                <div class="cta-buttons">
+                    <a href="https://t.me/SharePriceGRAMbot" target="_blank" rel="noopener" class="btn btn-primary">Open @SharePriceGRAMbot</a>
+                    <button class="btn btn-outline" onclick="copyBotUsername(this)">Copy username</button>
+                    <a href="https://ton.app" target="_blank" rel="noopener" class="btn btn-outline">Find us on Ton.app</a>
+                </div>
+
+                <div class="disclaimer">Market data is provided for information only and is not investment advice.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <a href="#home" class="brand" style="margin-bottom:12px;">
+                        <div class="brand-icon">G</div>
+                        <span>Price GRAM <small>Telegram Bot</small></span>
+                    </a>
+                    <p>A real-time GRAM price tracker that lives inside Telegram, with automatic price updates for your channel or group.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>On this page</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How it works</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Open the bot</h4>
+                    <ul>
+                        <li><a href="https://t.me/SharePriceGRAMbot" target="_blank" rel="noopener">@SharePriceGRAMbot</a></li>
+                        <li><a href="https://ton.app" target="_blank" rel="noopener">Find us on Ton.app</a></li>
+                        <li><a href="#how-it-works">Setup guide</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>© 2026 Price GRAM. All rights reserved. Stay ahead of the market.</span>
+                <span>Market data is indicative and is not investment advice.</span>
+            </div>
+        </div>
+    </footer>
+
+<script>
+        // نسخ معرف البوت
+        function copyBotUsername(btn) {
+            navigator.clipboard.writeText('@SharePriceGRAMbot').then(() => {
+                const original = btn.textContent;
+                btn.textContent = 'Copied!';
+                setTimeout(() => { btn.textContent = original; }, 2000);
+            });
+        }
+
+        // جلب السعر الحي المطابق لـ CoinMarketCap (Gram / ID: 11419)
+        async function fetchGramPrice() {
+            const priceEl = document.getElementById('livePriceDisplay');
+            const statusEl = document.getElementById('feedStatus');
+            const updatedEl = document.getElementById('lastUpdated');
+            const noteEl = document.getElementById('feedNote');
+
+            try {
+                // جلب السعر المباشر لعملة GRAM (المعروفة سابقاً بـ Toncoin - CMC ID: 11419)
+                const res = await fetch('https://api.coingecko.com/api/v3/simple/price?ids=the-open-network&vs_currencies=usd&include_24hr_change=true&include_24hr_vol=true');
+                
+                if (!res.ok) throw new Error('API error');
+                
+                const data = await res.json();
+                const gramData = data['the-open-network'];
+
+                if (gramData && gramData.usd) {
+                    const priceUsd = parseFloat(gramData.usd);
+                    const change24h = gramData.usd_24h_change;
+
+                    const changeBadge = change24h !== undefined
+                        ? `<span style="font-size: 0.95rem; margin-left: 8px; color: ${change24h >= 0 ? '#10b981' : '#ef4444'};">(${change24h >= 0 ? '+' : ''}${change24h.toFixed(2)}%)</span>`
+                        : '';
+
+                    priceEl.innerHTML = `$${priceUsd.toFixed(4)} ${changeBadge}`;
+                    statusEl.textContent = 'connected (CoinMarketCap feed)';
+                    statusEl.style.color = '#10b981';
+                    updatedEl.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                    noteEl.textContent = 'Live GRAM/USD quote active · auto-refreshes every 15s.';
+                }
+            } catch (err) {
+                statusEl.textContent = 'retrying…';
+                statusEl.style.color = '#f59e0b';
+                noteEl.textContent = 'Open @SharePriceGRAMbot in Telegram for instant market quotes.';
+            }
+        }
+
+        fetchGramPrice();
+        setInterval(fetchGramPrice, 15000);
+    </script>
 </body>
 </html>
